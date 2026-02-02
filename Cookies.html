@@ -1,0 +1,600 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Cookie Corner — Cookies artisanaux</title>
+  <meta name="description" content="Cookies artisanaux, gourmands et crousti-fondants. Retrait boutique et commandes pour événements." />
+
+  <style>
+    :root{
+      --bg: #fff7ee;
+      --card: #ffffff;
+      --text: #2a1f18;
+      --muted: #6b5b53;
+      --brand: #c86b3c;
+      --brand-2: #f0b36a;
+      --shadow: 0 10px 30px rgba(0,0,0,.10);
+      --radius: 18px;
+      --max: 1100px;
+    }
+
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial, "Apple Color Emoji","Segoe UI Emoji";
+      color:var(--text);
+      background:
+        radial-gradient(900px 500px at 10% 0%, rgba(240,179,106,.35), transparent 60%),
+        radial-gradient(900px 500px at 90% 20%, rgba(200,107,60,.18), transparent 60%),
+        var(--bg);
+      line-height:1.5;
+    }
+
+    a{color:inherit}
+    .container{max-width:var(--max); margin:0 auto; padding:0 18px}
+
+    /* Header */
+    header{
+      position:sticky; top:0; z-index:50;
+      backdrop-filter:saturate(1.2) blur(10px);
+      background: rgba(255,247,238,.75);
+      border-bottom: 1px solid rgba(0,0,0,.06);
+    }
+    .nav{
+      display:flex; align-items:center; justify-content:space-between;
+      padding:14px 0;
+      gap:14px;
+    }
+    .brand{
+      display:flex; align-items:center; gap:10px;
+      text-decoration:none;
+    }
+    .logo{
+      width:38px; height:38px; border-radius:12px;
+      background:
+        radial-gradient(circle at 30% 30%, #fff, rgba(255,255,255,.2) 40%),
+        linear-gradient(135deg, var(--brand), var(--brand-2));
+      box-shadow: var(--shadow);
+      position:relative;
+    }
+    .logo:before,.logo:after{
+      content:""; position:absolute; border-radius:50%;
+      background: rgba(42,31,24,.25);
+    }
+    .logo:before{width:8px;height:8px; left:10px; top:12px}
+    .logo:after{width:10px;height:10px; left:20px; top:20px}
+    .brand strong{font-size:1.02rem; letter-spacing:.2px}
+    .brand span{display:block; font-size:.78rem; color:var(--muted); margin-top:-2px}
+
+    nav ul{
+      list-style:none; margin:0; padding:0;
+      display:flex; gap:14px; align-items:center; flex-wrap:wrap;
+    }
+    nav a{
+      text-decoration:none;
+      padding:8px 10px;
+      border-radius:12px;
+      color:var(--muted);
+    }
+    nav a:hover{background: rgba(200,107,60,.10); color:var(--text)}
+    .cta{
+      display:flex; gap:10px; align-items:center; flex-wrap:wrap;
+    }
+    .btn{
+      display:inline-flex; align-items:center; justify-content:center;
+      gap:10px;
+      padding:10px 14px;
+      border-radius:14px;
+      border: 1px solid rgba(0,0,0,.08);
+      background: var(--card);
+      box-shadow: 0 6px 18px rgba(0,0,0,.08);
+      text-decoration:none;
+      font-weight:600;
+    }
+    .btn.primary{
+      background: linear-gradient(135deg, var(--brand), var(--brand-2));
+      border-color: transparent;
+      color:#fff;
+    }
+    .btn small{font-weight:700; opacity:.9}
+
+    /* Hero */
+    .hero{
+      padding: 44px 0 26px;
+    }
+    .hero-grid{
+      display:grid;
+      grid-template-columns: 1.15fr .85fr;
+      gap:18px;
+      align-items:stretch;
+    }
+    .hero-card{
+      background: rgba(255,255,255,.80);
+      border: 1px solid rgba(0,0,0,.06);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow:hidden;
+    }
+    .hero-main{
+      padding: 26px 22px 20px;
+      position:relative;
+    }
+    .badge{
+      display:inline-flex; align-items:center; gap:8px;
+      padding: 8px 10px;
+      border-radius: 999px;
+      background: rgba(200,107,60,.12);
+      color: var(--text);
+      font-weight:700;
+      font-size:.85rem;
+      border:1px solid rgba(200,107,60,.18);
+    }
+    h1{
+      margin: 14px 0 10px;
+      font-size: clamp(2rem, 2.8vw, 3rem);
+      line-height:1.08;
+      letter-spacing:-.4px;
+    }
+    .lead{color:var(--muted); font-size:1.05rem; margin: 0 0 16px;}
+    .hero-actions{display:flex; gap:10px; flex-wrap:wrap; margin: 12px 0 4px}
+    .hero-meta{
+      display:grid; grid-template-columns: repeat(3,1fr);
+      gap:10px;
+      margin-top: 16px;
+    }
+    .kpi{
+      padding: 12px 12px;
+      border-radius: 14px;
+      background: rgba(240,179,106,.18);
+      border:1px solid rgba(0,0,0,.06);
+    }
+    .kpi strong{display:block; font-size:1.05rem}
+    .kpi span{color:var(--muted); font-size:.86rem}
+
+    .hero-side{
+      display:grid;
+      grid-template-rows: 1fr 1fr;
+      gap:18px;
+    }
+    .photo{
+      min-height: 180px;
+      background:
+        radial-gradient(120px 120px at 30% 30%, rgba(255,255,255,.9), transparent 60%),
+        radial-gradient(260px 160px at 70% 35%, rgba(240,179,106,.55), transparent 60%),
+        linear-gradient(135deg, rgba(200,107,60,.35), rgba(240,179,106,.25)),
+        repeating-linear-gradient(45deg, rgba(0,0,0,.03) 0 12px, rgba(0,0,0,.00) 12px 24px);
+      position:relative;
+      display:flex; align-items:flex-end; padding:18px;
+    }
+    .photo .tag{
+      padding:10px 12px;
+      border-radius:14px;
+      background: rgba(255,255,255,.80);
+      border:1px solid rgba(0,0,0,.06);
+      box-shadow: 0 10px 25px rgba(0,0,0,.08);
+      max-width: 260px;
+    }
+    .tag strong{display:block}
+    .tag span{color:var(--muted); font-size:.9rem}
+
+    /* Sections */
+    section{padding: 26px 0}
+    .section-title{
+      display:flex; justify-content:space-between; align-items:flex-end; gap:12px;
+      margin-bottom: 12px;
+    }
+    .section-title h2{
+      margin:0;
+      font-size: 1.5rem;
+      letter-spacing:-.2px;
+    }
+    .section-title p{margin:0; color:var(--muted)}
+    .grid{
+      display:grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap:14px;
+    }
+    .card{
+      background: rgba(255,255,255,.85);
+      border: 1px solid rgba(0,0,0,.06);
+      border-radius: var(--radius);
+      box-shadow: 0 8px 24px rgba(0,0,0,.08);
+      overflow:hidden;
+    }
+    .card .cover{
+      height: 120px;
+      background:
+        radial-gradient(80px 80px at 28% 35%, rgba(255,255,255,.85), transparent 60%),
+        linear-gradient(135deg, rgba(200,107,60,.35), rgba(240,179,106,.25));
+    }
+    .card .content{padding: 14px 14px 16px}
+    .pill{
+      display:inline-flex; align-items:center;
+      padding: 6px 10px;
+      border-radius: 999px;
+      font-size:.82rem;
+      color: var(--muted);
+      border:1px solid rgba(0,0,0,.08);
+      background: rgba(255,255,255,.70);
+    }
+    .price{
+      font-weight:900;
+      font-size:1.1rem;
+      letter-spacing:-.2px;
+      color: var(--text);
+    }
+    .row{
+      display:flex; align-items:center; justify-content:space-between; gap:10px;
+      margin-top:10px;
+    }
+    .small{color:var(--muted); font-size:.92rem; margin: 8px 0 0}
+
+    /* Story + info */
+    .two-col{
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap:14px;
+      align-items:stretch;
+    }
+    .info{
+      padding: 16px 16px 18px;
+    }
+    .info ul{margin: 10px 0 0; padding-left: 18px; color: var(--muted)}
+    .note{
+      margin-top: 10px;
+      padding: 12px 12px;
+      border-radius: 14px;
+      background: rgba(200,107,60,.08);
+      border: 1px dashed rgba(200,107,60,.35);
+      color: var(--muted);
+    }
+
+    /* Reviews */
+    .stars{letter-spacing:1px}
+    blockquote{
+      margin:0;
+      padding: 14px 14px 16px;
+    }
+    blockquote p{margin:8px 0 0; color:var(--muted)}
+    blockquote footer{margin-top:10px; font-weight:800}
+
+    /* Contact */
+    form{
+      display:grid;
+      gap:10px;
+      padding: 14px;
+    }
+    label{font-weight:700; font-size:.92rem}
+    input, textarea{
+      width:100%;
+      padding: 12px 12px;
+      border-radius: 14px;
+      border: 1px solid rgba(0,0,0,.12);
+      background: rgba(255,255,255,.75);
+      font: inherit;
+    }
+    textarea{min-height: 120px; resize: vertical}
+    .form-row{
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap:10px;
+    }
+
+    /* Footer */
+    footer{
+      padding: 26px 0 40px;
+      color: var(--muted);
+    }
+    .footer-grid{
+      display:grid;
+      grid-template-columns: 1.2fr .8fr;
+      gap:14px;
+      align-items:start;
+      border-top: 1px solid rgba(0,0,0,.08);
+      padding-top: 16px;
+    }
+    .fineprint{font-size:.9rem}
+
+    /* Responsive */
+    @media (max-width: 920px){
+      .hero-grid{grid-template-columns: 1fr}
+      .hero-side{grid-template-columns: 1fr 1fr; grid-template-rows: auto; }
+      .grid{grid-template-columns: repeat(2,1fr)}
+      .two-col{grid-template-columns: 1fr}
+    }
+    @media (max-width: 560px){
+      nav ul{display:none}
+      .hero-meta{grid-template-columns: 1fr}
+      .grid{grid-template-columns: 1fr}
+      .hero-side{grid-template-columns: 1fr}
+      .form-row{grid-template-columns: 1fr}
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <div class="container">
+      <div class="nav">
+        <a class="brand" href="#top" aria-label="Accueil Cookie Corner">
+          <div class="logo" aria-hidden="true"></div>
+          <div>
+            <strong>Cookie Corner</strong>
+            <span>Cookies artisanaux & cafés</span>
+          </div>
+        </a>
+
+        <nav aria-label="Navigation principale">
+          <ul>
+            <li><a href="#cookies">Cookies</a></li>
+            <li><a href="#histoire">Notre histoire</a></li>
+            <li><a href="#avis">Avis</a></li>
+            <li><a href="#contact">Contact</a></li>
+          </ul>
+        </nav>
+
+        <div class="cta">
+          <a class="btn" href="#contact">Commander</a>
+          <a class="btn primary" href="#cookies">Voir la carte <small>→</small></a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="top" class="container">
+    <section class="hero">
+      <div class="hero-grid">
+        <div class="hero-card hero-main">
+          <div class="badge">Crousti dehors • Fondant dedans</div>
+          <h1>La vitrine la plus gourmande du quartier.</h1>
+          <p class="lead">
+            Cookies cuits chaque jour, ingrédients de qualité, recettes généreuses.
+            À déguster sur place, à emporter, ou à commander pour tes événements.
+          </p>
+
+          <div class="hero-actions">
+            <a class="btn primary" href="#contact">Demander un devis événement</a>
+            <a class="btn" href="#cookies">Découvrir nos best-sellers</a>
+          </div>
+
+          <div class="hero-meta" aria-label="Informations clés">
+            <div class="kpi">
+              <strong>Cuisson du jour</strong>
+              <span>Fournées matin & après-midi</span>
+            </div>
+            <div class="kpi">
+              <strong>Formats</strong>
+              <span>À l’unité • Box • Mini</span>
+            </div>
+            <div class="kpi">
+              <strong>Options</strong>
+              <span>Sans noix / Vegan selon dispo</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-side">
+          <div class="hero-card photo" role="img" aria-label="Ambiance cookie & café">
+            <div class="tag">
+              <strong>Cookie + boisson</strong>
+              <span>La formule qui fait plaisir (à personnaliser)</span>
+            </div>
+          </div>
+          <div class="hero-card photo" role="img" aria-label="Box de cookies">
+            <div class="tag">
+              <strong>Box à partager</strong>
+              <span>Anniversaire, bureau, mariage…</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="cookies">
+      <div class="section-title">
+        <div>
+          <h2>Nos cookies</h2>
+          <p>Une sélection de recettes signatures + une édition du moment.</p>
+        </div>
+        <a class="btn" href="#contact">Réserver une box</a>
+      </div>
+
+      <div class="grid" role="list">
+        <article class="card" role="listitem">
+          <div class="cover" aria-hidden="true"></div>
+          <div class="content">
+            <div class="pill">Best-seller</div>
+            <h3>Choco XXL</h3>
+            <p class="small">Pépites chocolat noir + lait, cœur ultra fondant.</p>
+            <div class="row">
+              <span class="price">3,50 €</span>
+              <span class="pill">1 pièce</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" role="listitem">
+          <div class="cover" aria-hidden="true"></div>
+          <div class="content">
+            <div class="pill">Gourmand</div>
+            <h3>Caramel beurre salé</h3>
+            <p class="small">Caramel coulant, pointe de sel, texture moelleuse.</p>
+            <div class="row">
+              <span class="price">3,90 €</span>
+              <span class="pill">1 pièce</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" role="listitem">
+          <div class="cover" aria-hidden="true"></div>
+          <div class="content">
+            <div class="pill">Édition du moment</div>
+            <h3>Noisette & praliné</h3>
+            <p class="small">Noisettes torréfiées, praliné, chocolat au lait.</p>
+            <div class="row">
+              <span class="price">4,20 €</span>
+              <span class="pill">Série limitée</span>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="histoire">
+      <div class="section-title">
+        <div>
+          <h2>Notre histoire</h2>
+          <p>Du beurre, de la farine… et beaucoup d’amour.</p>
+        </div>
+      </div>
+
+      <div class="two-col">
+        <div class="card info">
+          <h3>Artisanal & généreux</h3>
+          <p class="small">
+            Chez Cookie Corner, on vise le cookie parfait : bords croustillants,
+            centre fondant, et un goût franc. On privilégie des ingrédients simples
+            et une cuisson maîtrisée.
+          </p>
+          <div class="note">
+            Astuce : passe au four 3 minutes à 160°C pour retrouver l’effet “sorti du four”.
+          </div>
+        </div>
+
+        <div class="card info">
+          <h3>Événements & entreprises</h3>
+          <p class="small">
+            Anniversaires, réunions, goûters d’équipe : on prépare des box assorties
+            (mini cookies, pièces, options selon les allergies).
+          </p>
+          <ul>
+            <li>Box 6 / 12 / 24 cookies</li>
+            <li>Mini cookies (par 30 / 60 / 100)</li>
+            <li>Message personnalisé sur étiquette</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="avis">
+      <div class="section-title">
+        <div>
+          <h2>Avis clients</h2>
+          <p>Ce qu’on aime entendre après la première bouchée.</p>
+        </div>
+      </div>
+
+      <div class="grid">
+        <div class="card">
+          <blockquote>
+            <div class="stars" aria-label="5 étoiles">★★★★★</div>
+            <p>“Texture incroyable, pas trop sucré, et le chocolat… wow.”</p>
+            <footer>— Camille</footer>
+          </blockquote>
+        </div>
+        <div class="card">
+          <blockquote>
+            <div class="stars" aria-label="5 étoiles">★★★★★</div>
+            <p>“Box parfaite pour le bureau. Tout le monde a demandé l’adresse.”</p>
+            <footer>— Mehdi</footer>
+          </blockquote>
+        </div>
+        <div class="card">
+          <blockquote>
+            <div class="stars" aria-label="5 étoiles">★★★★★</div>
+            <p>“Caramel beurre salé : danger public. J’en reprends à chaque fois.”</p>
+            <footer>— Julie</footer>
+          </blockquote>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="section-title">
+        <div>
+          <h2>Contact & commandes</h2>
+          <p>Dis-nous ce que tu veux (quantité, date, préférences) et on te répond vite.</p>
+        </div>
+      </div>
+
+      <div class="two-col">
+        <div class="card">
+          <form onsubmit="return handleSubmit(event)">
+            <div class="form-row">
+              <div>
+                <label for="name">Nom</label>
+                <input id="name" name="name" placeholder="Ton nom" required />
+              </div>
+              <div>
+                <label for="phone">Téléphone</label>
+                <input id="phone" name="phone" placeholder="06 00 00 00 00" />
+              </div>
+            </div>
+
+            <div>
+              <label for="email">E-mail</label>
+              <input id="email" name="email" type="email" placeholder="toi@email.com" required />
+            </div>
+
+            <div>
+              <label for="message">Message</label>
+              <textarea id="message" name="message" placeholder="Ex : Box 24 cookies pour vendredi 16h, moitié Choco XXL / moitié Caramel, sans noix si possible." required></textarea>
+            </div>
+
+            <button class="btn primary" type="submit">Envoyer la demande</button>
+            <p class="small" id="formStatus" aria-live="polite" style="margin:0;"></p>
+          </form>
+        </div>
+
+        <div class="card info">
+          <h3>Infos boutique</h3>
+          <p class="small">
+            <strong>Adresse :</strong> 12 rue des Gourmands, 75000 Paris<br/>
+            <strong>Horaires :</strong> Mar–Dim 10:00–19:00<br/>
+            <strong>Instagram :</strong> @cookiecorner<br/>
+            <strong>Email :</strong> contact@cookiecorner.fr
+          </p>
+          <div class="note">
+            Tu peux remplacer ces infos par les tiennes (adresse, horaires, liens).
+          </div>
+
+          <a class="btn" href="#cookies" style="margin-top:10px;">Retour à la carte</a>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <div class="footer-grid">
+        <div>
+          <strong>Cookie Corner</strong>
+          <p class="fineprint">
+            © <span id="year"></span> — Cookies artisanaux. Tous droits réservés.
+          </p>
+        </div>
+        <div class="fineprint">
+          <div><a href="#top">Haut de page</a></div>
+          <div><a href="#contact">Contact</a></div>
+          <div><a href="#cookies">Carte</a></div>
+        </div>
+      </div>
+    </footer>
+  </main>
+
+  <script>
+    // Année automatique
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    // Démo : simuler l'envoi (à remplacer par ton backend / Formspree / etc.)
+    function handleSubmit(e){
+      e.preventDefault();
+      const status = document.getElementById("formStatus");
+      status.textContent = "Merci ! Ta demande est prête à être envoyée (connecte un service pour l’envoi réel).";
+      e.target.reset();
+      return false;
+    }
+  </script>
+</body>
+</html>
